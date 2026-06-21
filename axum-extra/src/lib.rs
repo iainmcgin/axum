@@ -24,7 +24,8 @@
 //! `json-lines` | Enables the [`JsonLines`](crate::extract::JsonLines) extractor and response |
 //! `middleware` | Enables the [middleware] utilities |
 //! `multipart` | Enables the [`Multipart`](crate::extract::Multipart) extractor |
-//! `protobuf` | Enables the [`Protobuf`](crate::protobuf::Protobuf) extractor and response |
+//! `protobuf` | Enables the [`Protobuf`](crate::protobuf::Protobuf) extractor and response (prost-backed) |
+//! `protobuf-buffa` | Enables the [`Buffa`](crate::buffa::Buffa) extractor and response (buffa-backed) |
 //! `query` (deprecated) | Enables the [`Query`](crate::extract::Query) extractor |
 //! `routing` | Enables the [routing] utilities |
 //! `tracing` | Log rejections from built-in extractors | <span role="img" aria-label="Default feature">✔</span>
@@ -72,6 +73,9 @@ pub use typed_header::TypedHeader;
 
 #[cfg(feature = "protobuf")]
 pub mod protobuf;
+
+#[cfg(feature = "protobuf-buffa")]
+pub mod buffa;
 
 /// _not_ public API
 #[cfg(feature = "typed-routing")]

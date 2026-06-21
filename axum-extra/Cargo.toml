@@ -27,6 +27,7 @@ allowed_external_types = [
     "headers_core::*",
     "http::*",
     "http_body::*",
+    "buffa::*",
     "prost::*",
     "serde_core::*",
     "tokio::*",
@@ -74,6 +75,7 @@ json-lines = [
 middleware = ["dep:axum"]
 multipart = ["dep:multer", "dep:fastrand"]
 protobuf = ["dep:prost"]
+protobuf-buffa = ["dep:buffa"]
 routing = ["axum/original-uri", "dep:rustversion"]
 query = [
     "dep:form_urlencoded",
@@ -119,6 +121,7 @@ form_urlencoded = { version = "1.1.0", optional = true }
 headers = { version = "0.4.0", optional = true }
 multer = { version = "3.0.0", optional = true }
 percent-encoding = { version = "2.1", optional = true }
+buffa = { version = "0.7", optional = true, default-features = false }
 prost = { version = "0.14", optional = true }
 rustversion = { version = "1.0.9", optional = true }
 serde_core = { version = "1.0.221", optional = true }
@@ -143,6 +146,7 @@ tower = { version = "0.5.2", default-features = false, features = ["util"], opti
 [dev-dependencies]
 axum = { path = "../axum", features = ["macros", "__private"] }
 axum-macros = { path = "../axum-macros", features = ["__private"] }
+buffa-types = "0.7"
 hyper = "1.0.0"
 reqwest = { version = "0.12", default-features = false, features = ["json", "stream", "multipart"] }
 serde = { version = "1.0.221", features = ["derive"] }
